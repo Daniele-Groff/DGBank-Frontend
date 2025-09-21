@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="it">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Dashboard - DGBank</title>
+
+        <!-- CSS di Bootstrap -->
+         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+        <!-- Icone di Bootsrap -->
+         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+        <!-- CSS del sito -->
+         <link rel="stylesheet" href="styles/main.css">
+         <link rel="stylesheet" href="styles/dashboard.css">
+    </head>
+    <body class="dashboard-page">
+        <!-- Toggle per sidebar (per mobile) -->
+         <button class="sidebar-toggle" id="sidebar-toggle">
+            <i class="bi bi-list"></i>
+         </button>
+
+        <!-- Sidebar -->
+         <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h4>
+                    <i class="bi bi-bank2 me-2 sidebar-title"></i>DG Bank
+                </h4>
+                <small class="sidebar-subtitle">Dashboard</small>
+            </div>
+
+            <div class="sidebar-menu">
+                <a href="#" class="sidebar-item active" data-section="overview">
+                    <i class="bi bi-speedometer2"></i>
+                    Panoramica
+                </a>
+                <a href="#" class="sidebar-item" data-section="accounts">
+                    <i class="bi bi-wallet2"></i>
+                    I miei conti
+                </a>
+                <a href="#" class="sidebar-item" data-section="cards">
+                    <i class="bi bi-credit-card"></i>
+                    Le mie carte
+                </a>
+                <a href="#" class="sidebar-item" data-section="transactions">
+                    <i class="bi bi-arrow-left-right"></i>
+                    Transazioni
+                </a>
+                <a href="#" class="sidebar-item" data-section="transfer">
+                    <i class="bi bi-send"></i>
+                    Bonifici
+                </a>
+                <a href="#" class="sidebar-item" data-section="profile">
+                    <i class="bi bi-person-circle"></i>
+                    Profilo
+                </a>
+                <hr class="sidebar-divider">
+                <a href="#" class="sidebar-item" id="logout-button">
+                    <i class="bi bi-box-arrow-left"></i>
+                    Esci
+                </a>
+            </div>
+         </div>
+
+        <!-- Contenuto principale -->
+         <div class="main-content">
+            <!-- Navbar superiore -->
+             <div class="top-navbar">
+                <div class="user-info">
+                    <h5 class="mb-0">Benvenuto, <span id="user-name">Utente</span>!</h5>
+                    <small class="text-muted">Ultimo accesso: <span id="last-access">--</span></small>
+                </div>
+             </div>
+
+            <!-- Contenuto principale -->
+             <div class="content-area">
+                <!-- Container per avvisi -->
+                 <div id="alert-container"></div>
+
+                <!-- Panoramica -->
+                 <div id="overview-section" class="content-section active">
+                    <h3 class="mb-4">Panoramica</h3>
+
+                    <!-- Schede -->
+                     <div class="row g-4 mb-4">
+                        <div class="col-lg-6 col-xl-12 col-xxl-3">
+                            <div class="stat-card">
+                                <div class="d-flex align-items-center">
+                                    <div class="stat-icon bg-primary bg-opacity-10 text-primary me-3">
+                                        <i class="bi bi-wallet2"></i>
+                                    </div>
+                                    <div>
+                                        <div class="stat-label">Saldo Totale</div>
+                                        <div class="stat-value" id="total-balance">€0.00</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6 col-xl-4 col-xxl-3">
+                            <div class="stat-card">
+                                <div class="d-flex align-items-center">
+                                    <div class="stat-icon bg-success bg-opacity-10 text-success me-3">
+                                        <i class="bi bi-arrow-down-circle"></i>
+                                    </div>
+                                    <div>
+                                        <div class="stat-label">Entrate (mese)</div>
+                                        <div class="stat-value" id="monthly-income">€0.00</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6 col-xl-4 col-xxl-3">
+                            <div class="stat-card">
+                                <div class="d-flex align-items-center">
+                                    <div class="stat-icon bg-danger bg-opacity-10 text-danger me-3">
+                                        <i class="bi bi-arrow-up-circle"></i>
+                                    </div>
+                                    <div>
+                                        <div class="stat-label">Uscite (mese)</div>
+                                        <div class="stat-value" id="monthly-expenses">€0.00</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6 col-xl-4 col-xxl-3">
+                            <div class="stat-card">
+                                <div class="d-flex align-items-center">
+                                    <div class="stat-icon bg-info bg-opacity-10 text-info me-3">
+                                        <i class="bi bi-credit-card"></i>
+                                    </div>
+                                    <div>
+                                        <div class="stat-label">Bilancio (mese)</div>
+                                        <div class="stat-value" id="monthly-balance">€0.00</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                     </div>
+
+                    <!-- Panoramica conti -->
+                     <div class="row g-4 mb-4">
+                        <div class="col-lg-8">
+                            <div class="custom-card">
+                                <h5 class="mb-3">I Tuoi Conti</h5>
+                                <div id="accounts-list">
+                                    <!-- Le schede degli account saranno caricate qui -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-4">
+                            <div class="custom-card">
+                                <h5 class="mb-3">Azioni Rapide</h5>
+                                <div class="quick-actions">
+                                    <button class="btn-action" id="goto-transfers-button">
+                                        <i class="bi bi-send me-2"></i>Esegui Bonifico
+                                    </button>
+                                    <button class="btn-action" id="new-acc-btn-overview">
+                                        <i class="bi bi-wallet-fill me-2"></i>Apri Nuovo Conto
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                     </div>
+                    
+                    <!-- Trasazioni recenti -->
+                     <div class="custom-card">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="mb-0">Transazioni Recenti</h5>
+                            <a class="text-decoration-none goto-arrow" id="goto-transactions">
+                                Vedi tutte <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+                        <div id="recent-transactions">
+                            <!-- Qui verranno caricate le transazioni recenti -->
+                        </div>
+                     </div>
+                 </div>
+
+                <!-- Sezione conti -->
+                 <div id="accounts-section" class="content-section">
+                    <h3 class="mb-4">I Miei Conti</h3>
+                    <div id="accounts-detail-list">
+                        <!-- Qui compariranno i dettagli del conti -->
+                    </div>
+                    <div class="mt-4 text-center">
+                        <button class="btn btn-primary-custom" id="new-acc-btn-accounts">
+                            <i class="bi bi-plus-circle me-2"></i>Apri Nuovo Conto
+                        </button>
+                    </div>
+                 </div>
+
+                <!-- Sezione conti -->
+                 <div id="cards-section" class="content-section">
+                    <h3 class="mb-4">Le Mie Carte</h3>
+                    <div id="cards-list">
+                        <!-- Qui compariranno le carte -->
+                    </div>
+                 </div>
+
+                <!-- Sezione transazioni -->
+                 <div id="transactions-section" class="content-section">
+                    <div id="transaction-detail">
+                        <!-- Qui appariranno i dettagli della transazione -->
+                    </div>
+                    <h3 class="mb-4">Storico Transazioni</h3>
+                    <div class="custom-card">
+                        <div class="mb-3">
+                            <select class="form-control-custom" id="account-filter">
+                                <option value="">Tutti i conti</option>
+                            </select>
+                        </div>
+                        <div id="transactions-list">
+                            <!-- Qui apparirà la lista completa delle transazioni -->
+                        </div>
+                        <div id="pagination-controls"></div>
+                    </div>
+                 </div>
+
+                <!-- Sezione trasferimenti -->
+                 <div id="transfer-section" class="content-section">
+                    <h3 class="mb-4">Effettua un Bonifico</h3>
+                    <div class="custom-card">
+                        <form id="transfer-form">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Dal Conto</label>
+                                    <select class="form-control-custom" id="from-account" required>
+                                        <option value="">Seleziona conto...</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Al Conto (IBAN)</label>
+                                    <input type="text" class="form-control-custom" id="to-account-IBAN" 
+                                           placeholder="IT 60 X 05428 11101 000000123456" required>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Importo (€)</label>
+                                    <input type="number" class="form-control-custom" id="transfer-amount" 
+                                           min="0.01" step="0.01" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Causale</label>
+                                    <input type="text" class="form-control-custom" id="transfer-description" 
+                                           placeholder="Descrizione del trasferimento">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-action" id="start-transfer-button">
+                                <i class="bi bi-send me-2"></i>Esegui Bonifico
+                            </button>
+                        </form>
+                    </div>
+                 </div>
+
+                <!-- Sezione del profilo -->
+                 <div id="profile-section" class="content-section">
+                    <h3 class="mb-4">Il Mio Profilo</h3>
+                    <div class="custom-card">
+                        <div id="profile-info">
+                            <!-- Qui appariranno le info sul profilo -->
+                        </div>
+                    </div>
+                 </div>
+             </div>
+         </div>
+
+        <!-- JS di Bootstrap -->
+         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+        <!-- JS custom -->
+         <script src="scripts/config.js"></script>
+         <script src="scripts/utils.js"></script>
+         <script src="scripts/api.js"></script>
+         <script src="scripts/dashboard.js"></script>
+    </body>
+</html>
